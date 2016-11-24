@@ -18,6 +18,10 @@ Parameter  | Type    | Description
 | `service_open` | boolean | Service currently open |
 | `service_waiters_count` | integer | Number of callers in waiting field  |
 | `service_agent_list` | hash | List of agent IDs for currently active agents |
+
+**API Call**
+
+> http://docs.virtualq.io/#update-a-line-group
    
 ***
 
@@ -35,6 +39,10 @@ In order to offer virtualQ to callers in a service line, the call center should 
 | `true`  | active  |
 | `false`  | in-active |
 
+**API Call**
+
+> http://docs.virtualq.io/#show-a-line
+  
 ***
 
 ### Line up a caller
