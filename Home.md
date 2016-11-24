@@ -8,7 +8,7 @@
 
 - Create an account at https://dashboard.virtualq.io
 - Create a Call Center
-- Create at least on Line Group
+- Create at least 1 Line Group
 - Create Service Lines 
 
 > Note: _Line Groups_ can have several _Lines_ with the same properties like _EWT_ or _Number of Agents_. Instead of updating each line, you update the line group instead. In the simplest case, 1 _Line Group_ has 1 _Line_.
