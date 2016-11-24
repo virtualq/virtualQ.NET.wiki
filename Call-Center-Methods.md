@@ -1,6 +1,6 @@
 These methods are used by the call center to communicate with the virtualQ Service.
 
-### Update Line Information
+### Update line information
 
 Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per _Line Group_ basis. Therefore the Line Group ID is needed to call this method. All parameters are optional.
 
@@ -64,6 +64,10 @@ Parameter  | Type    | Description
 `skills`     | Array   | used by the service only
 `source`     | String  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
 
+**API Call**
+
+> http://docs.virtualq.io/#create-a-waiter
+  
 ***
 
 ### Verify a caller
