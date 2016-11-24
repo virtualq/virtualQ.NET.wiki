@@ -10,13 +10,14 @@ Information about the service lines should be send to virtualQ in regular interv
 
 **Parameters**
 
-| Name | Value |
-| ------------- | ------------- |
-| `service_agents_count`  | Number of Agents currently active  |
-| `service_average_talk_time`  | Average Talk or Handling Time  |
-| `service_ewt`  | Estimated Waiting Time  |
-| `service_open`  | Service currently open - true/false  |
-| `service_waiters_count`  | Number of callers in waiting field  |
+Parameter  | Type    | Description
+---------- | ------- | -----------
+| `service_agents_count` | integer  | Number of Agents currently active  |
+| `service_average_talk_time` | integer | Average Talk or Handling Time  |
+| `service_ewt` | integer | Estimated Waiting Time  |
+| `service_open` | boolean | Service currently open |
+| `service_waiters_count` | integer | Number of callers in waiting field  |
+| `agent_list` | hash | List of agent IDs for currently active agents |
    
 ***
 
@@ -97,3 +98,4 @@ phone    | string  | phone number of caller
 wait_time_when_up | integer | time waited before being transferred to agent
 agent_id | string | agent caller was connected with
 
+***
