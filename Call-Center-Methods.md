@@ -36,11 +36,48 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 ***
 
-
-
 ### Line up a caller
+When a caller decides to use virtualQ, the call center needs to "line up" the caller with virtualQ. For this purpose the _phone number_ and a _notification channel_ should be passed to virtualQ. Once lined up, the caller is registered with virtualQ and will be notified when up.
+
+**Method Call**
+
+    LineUpCaller(line_id, phone, {parameters})
+
+**Parameters**
+
+Parameter  | Type    | Description
+---------- | ------- | -----------
+channel    | String  | A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
+lang       | String  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
+line_id    | Integer | (Required) The ID of the line to join
+phone      | String  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
+properties | Hash    | used by the service only
+skills     | Array   | used by the service only
+source     | String  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
+
+***
 
 ### Verify a caller
+A caller who has been notified by SMS will call again and served with the highest priority. However, in order to prevent misuse, the call center should verify with virtualQ if the caller is currently up.
+
+**Method Call**
+
+    VerifyCaller(line_id, phone)
+
+**Parameters**
+
+Parameter  | Type    | Description
+---------- | ------- | -----------
+line_id    | integer  | Line ID 
+phone    | string  | phone number of caller 
+
+
+**Response**
+
+| Name | Value |
+| ------------- | ------------- |
+| `true`  | valid call, serve with priority  |
+| `false`  | in-valid call, transfer to waiting field |
 
 ### Notify that a caller has connected
 
