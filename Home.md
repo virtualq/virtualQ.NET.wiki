@@ -16,7 +16,7 @@
 ### Configuration
 Get your API key from the virtualQ Dashboard. This key must be passed to the library to instantiate a client. 
 
-**Method Call***
+**Method Call**
 
     VQNET virtualQ = new virtualQ([your api key])
 
