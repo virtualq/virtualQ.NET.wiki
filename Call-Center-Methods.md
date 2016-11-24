@@ -48,13 +48,13 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-channel    | String  | A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-lang       | String  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
-line_id    | Integer | (Required) The ID of the line to join
-phone      | String  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
-properties | Hash    | used by the service only
-skills     | Array   | used by the service only
-source     | String  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
+**`line_id`**    | Integer | (Required) The ID of the line to join
+**`phone`**     | String  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
+**`channel`**   | String  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
+`lang`      | String  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
+`properties` | Hash    | used by the service only
+`skills`     | Array   | used by the service only
+`source`     | String  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
 
 ***
 
@@ -69,8 +69,8 @@ A caller who has been notified by SMS will call again and served with the highes
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-line_id    | integer  | Line ID 
-phone    | string  | phone number of caller 
+`line_id`    | integer  | Line ID 
+`phone`    | string  | phone number of caller 
 
 
 **Response**
@@ -93,9 +93,9 @@ After verification virtualQ should be notified that the caller has been transfer
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-line_id    | integer  | Line ID 
-phone    | string  | phone number of caller 
-wait_time_when_up | integer | time waited before being transferred to agent
-agent_id | string | agent caller was connected with
+**`line_id`**    | integer  | (required) Line ID 
+**`phone`**    | string  | (required) phone number of caller 
+`wait_time_when_up` | integer | time waited before being transferred to agent
+`agent_id` | string | agent caller was connected with
 
 ***
