@@ -1,4 +1,4 @@
-## Call Center Methods
+These methods are used by the call center system to communicate with the virtualQ Service.
 
 ### Update Line Information
 
