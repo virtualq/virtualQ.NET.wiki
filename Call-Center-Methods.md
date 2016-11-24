@@ -17,7 +17,7 @@ Parameter  | Type    | Description
 | `service_ewt` | integer | Estimated Waiting Time  |
 | `service_open` | boolean | Service currently open |
 | `service_waiters_count` | integer | Number of callers in waiting field  |
-| `agent_list` | hash | List of agent IDs for currently active agents |
+| `service_agent_list` | hash | List of agent IDs for currently active agents |
    
 ***
 
