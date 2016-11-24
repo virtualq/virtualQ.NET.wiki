@@ -92,6 +92,11 @@ Parameter  | Type    | Description
 | `true`  | valid call, serve with priority  |
 | `false`  | in-valid call, transfer to waiting field |
 
+
+**API Call**
+
+> http://docs.virtualq.io/#list-waiters
+  
 ***
 
 ### Notify that a caller has connected
