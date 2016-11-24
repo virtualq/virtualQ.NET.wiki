@@ -79,9 +79,21 @@ phone    | string  | phone number of caller
 | `true`  | valid call, serve with priority  |
 | `false`  | in-valid call, transfer to waiting field |
 
+***
+
 ### Notify that a caller has connected
+After verification virtualQ should be notified that the caller has been transferred to an agent. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
 
+**Method Call**
 
-***
+    NotifyCallerConnected(line_id, phone, {parameters})
 
-***
+**Parameters**
+
+Parameter  | Type    | Description
+---------- | ------- | -----------
+line_id    | integer  | Line ID 
+phone    | string  | phone number of caller 
+wait_time_when_up | integer | time waited before being transferred to agent
+agent_id | string | agent caller was connected with
+
