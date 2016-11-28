@@ -100,7 +100,7 @@ Parameter  | Type    | Description
 ***
 
 ### Notify that a caller has connected
-After verification virtualQ should be notified that the caller has been transferred to an agent. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
+After verification virtualQ should be notified that the caller has called in. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
 
 **Method Call**
 
@@ -113,6 +113,31 @@ Parameter  | Type    | Description
 **`line_id`**    | integer  | (required) Line ID 
 **`phone`**    | string  | (required) phone number of caller 
 **`service_waiter_state`**    | string  | (required) use `Connected` 
+`wait_time_when_up` | integer | time waited before being transferred to agent
+`agent_id` | string | agent caller was connected with
+
+**API Call**
+
+> http://docs.virtualq.io/#update-a-waiter
+ 
+***
+
+### Notify that a caller has been transferred
+Notify virtualQ that a caller has been transferred to an agent and is now speaking. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
+
+If `NotifyCallerConnected` has been called previously, the parameter `wait_time_when_up` will be calculated by virtualQ and does not need to be supplied.
+
+**Method Call**
+
+    NotifyCallerTransferred(line_id, phone, {parameters})
+
+**Parameters**
+
+Parameter  | Type    | Description
+---------- | ------- | -----------
+**`line_id`**    | integer  | (required) Line ID 
+**`phone`**    | string  | (required) phone number of caller 
+**`service_waiter_state`**    | string  | (required) use `Finished` 
 `wait_time_when_up` | integer | time waited before being transferred to agent
 `agent_id` | string | agent caller was connected with
 
