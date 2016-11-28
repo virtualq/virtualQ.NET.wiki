@@ -104,7 +104,7 @@ After verification virtualQ should be notified that the caller has called in. Th
 
 **Method Call**
 
-    NotifyCallerConnected(line_id, phone, {parameters})
+    NotifyCallerConnected(line_id, phone)
 
 **Parameters**
 
@@ -112,7 +112,6 @@ Parameter  | Type    | Description
 ---------- | ------- | -----------
 **`line_id`**    | integer  | (required) Line ID 
 **`phone`**    | string  | (required) phone number of caller 
-**`service_waiter_state`**    | string  | (required) use `Connected` 
 
 **API Call**
 
@@ -135,7 +134,6 @@ Parameter  | Type    | Description
 ---------- | ------- | -----------
 **`line_id`**    | integer  | (required) Line ID 
 **`phone`**    | string  | (required) phone number of caller 
-**`service_waiter_state`**    | string  | (required) use `Finished` 
 `wait_time_when_up` | integer | time waited before being transferred to agent
 `agent_id` | string | agent caller was connected with
 
