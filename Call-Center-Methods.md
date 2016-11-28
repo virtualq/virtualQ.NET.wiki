@@ -113,8 +113,6 @@ Parameter  | Type    | Description
 **`line_id`**    | integer  | (required) Line ID 
 **`phone`**    | string  | (required) phone number of caller 
 **`service_waiter_state`**    | string  | (required) use `Connected` 
-`wait_time_when_up` | integer | time waited before being transferred to agent
-`agent_id` | string | agent caller was connected with
 
 **API Call**
 
