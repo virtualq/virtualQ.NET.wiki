@@ -55,7 +55,7 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 **Method Call**
 
 ```cs
-    public async Task LineUpCaller(long lineId, string phone, CallerAttributes parameters)
+    public async Task LineUpCaller(long lineId, string phone, string channel, CallerAttributes parameters)
 ```
 
 **Parameters**
