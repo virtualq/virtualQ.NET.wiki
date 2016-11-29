@@ -63,12 +63,12 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 Property  | Type    | Description
 ---------- | ------- | -----------
 **`LineId`**    | `int` | (Required) The ID of the line to join
-**`Prone`**     | `string`  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
+**`Phone`**     | `string`  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
 **`Channel`**   | `string`  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-`Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
+`Source`     | `string`  | (Required) A string describing the source where the caller came from, e.q. `Widget`, `Phone``Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
 `Properties` | Hash    | used by the service only
 `Skills`     | Array   | used by the service only
-`Source`     | `string`  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
+
 
 **API Call**
 
