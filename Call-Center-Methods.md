@@ -6,18 +6,20 @@ Information about the service lines should be send to virtualQ in regular interv
 
 **Method Call**
 
-    UpdateLineGroup(line_group_id, {parameters})
+```cs
+    public async Task UpdateLineGroup(long lineGroupId, LineGroupAttributes parameters)
+```
 
 **Parameters**
 
-Parameter  | Type    | Description
+Property  | Type    | Description
 ---------- | ------- | -----------
-| `service_agents_count` | integer  | Number of Agents currently active  |
-| `service_average_talk_time` | integer | Average Talk or Handling Time  |
-| `service_ewt` | integer | Estimated Waiting Time  |
-| `service_open` | boolean | Service currently open |
-| `service_waiters_count` | integer | Number of callers in waiting field  |
-| `service_agent_list` | hash | List of agent IDs for currently active agents |
+| `ServiceAgentsCount` | `int?`  | Number of Agents currently active  |
+| `ServiceAverageTalkTime` | `int?` | Average Talk or Handling Time  |
+| `ServiceEwt` | `int?` | Estimated Waiting Time  |
+| `ServiceOpen` | `bool?` | Service currently open |
+| `ServiceWaitersCount` | `int?` | Number of callers in waiting field  |
+| `ServiceAgentList` | `IEnumerable<long>` | List of agent IDs for currently active agents |
 
 **API Call**
 
@@ -30,11 +32,13 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 **Method Call**
 
-    IsVirtualQActive?(line_id)
+```cs
+    public async Task<bool> IsVirtualQActive(long lineId)
+```
 
 **Response**
 
-| Name | Value |
+| Value | Description |
 | ------------- | ------------- |
 | `true`  | active  |
 | `false`  | in-active |
@@ -50,19 +54,21 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 
 **Method Call**
 
-    LineUpCaller(line_id, phone, {parameters})
+```cs
+    public async Task LineUpCaller(long lineId, string phone, CallerAttributes parameters)
+```
 
 **Parameters**
 
-Parameter  | Type    | Description
+Property  | Type    | Description
 ---------- | ------- | -----------
-**`line_id`**    | Integer | (Required) The ID of the line to join
-**`phone`**     | String  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
-**`channel`**   | String  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-`lang`      | String  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
-`properties` | Hash    | used by the service only
-`skills`     | Array   | used by the service only
-`source`     | String  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
+**`LineId`**    | `int` | (Required) The ID of the line to join
+**`Prone`**     | `string`  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
+**`Channel`**   | `string`  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
+`Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
+`Properties` | Hash    | used by the service only
+`Skills`     | Array   | used by the service only
+`Source`     | `string`  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
 
 **API Call**
 
@@ -75,19 +81,21 @@ A caller who has been notified by SMS will call again and served with the highes
 
 **Method Call**
 
-    VerifyCaller(line_id, phone)
+```cs
+    public async Task<bool> VerifyCaller(long lineId, string phone)
+```
 
 **Parameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-`line_id`    | integer  | Line ID 
-`phone`    | string  | phone number of caller 
+`lineId`    | `long`  | Line ID 
+`phone`    | `string`  | phone number of caller 
 
 
 **Response**
 
-| Name | Value |
+| Value | Description |
 | ------------- | ------------- |
 | `true`  | valid call, serve with priority  |
 | `false`  | in-valid call, transfer to waiting field |
@@ -104,14 +112,16 @@ After verification virtualQ should be notified that the caller has called in. Th
 
 **Method Call**
 
-    NotifyCallerConnected(line_id, phone)
+```cs
+    public async Task NotifyCallerConnected(long lineId, string phone)
+```
 
 **Parameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-**`line_id`**    | integer  | (required) Line ID 
-**`phone`**    | string  | (required) phone number of caller 
+**`lineId`**    | `long`  | (required) Line ID 
+**`phone`**    | `string`  | (required) phone number of caller 
 
 **API Call**
 
@@ -126,16 +136,18 @@ If `NotifyCallerConnected` has been called previously, the parameter `wait_time_
 
 **Method Call**
 
-    NotifyCallerTransferred(line_id, phone, {parameters})
+```cs
+    public async Task NotifyCallerTransferred(long lineId, string phone, CallerAttributes parameters)
+```
 
 **Parameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-**`line_id`**    | integer  | (required) Line ID 
-**`phone`**    | string  | (required) phone number of caller 
-`wait_time_when_up` | integer | time waited before being transferred to agent
-`agent_id` | string | agent caller was connected with
+**`lineId`**    | `long`  | (required) Line ID 
+**`phone`**    | `string`  | (required) phone number of caller 
+`WaitTimeWhenUp` | `int?` | time waited before being transferred to agent
+`AgentId` | `string` | agent caller was connected with
 
 **API Call**
 
