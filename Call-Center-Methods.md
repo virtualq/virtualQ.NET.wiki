@@ -24,7 +24,7 @@ Property  | Type    | Description
 
 ### Update line information
 
-Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per _Line Group_ basis. Therefore the Line Group ID is needed to call this method. All properties in `attributes` parameter are optional.
+Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per *Line Group* basis. Therefore the *Line Group ID* is needed to call this method. All properties in the parameter `attributes` are optional.
 
 **Method Call**
 
