@@ -22,6 +22,8 @@ Property  | Type    | Description
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
+---
+
 ### Update line information
 
 Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per *Line Group* basis. Therefore the *Line Group ID* is needed to call this method. All properties in the parameter `attributes` are optional.
