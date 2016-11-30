@@ -45,7 +45,7 @@ Property  | Type    | Description
 | `ServiceWaitersCount` | `Nullable<int>` | Number of callers in waiting field  |
 | `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs for currently active agents |
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#update-a-line-group
    
@@ -67,7 +67,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 | `true`  | active  |
 | `false`  | in-active |
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#show-a-line
   
@@ -92,7 +92,7 @@ Property  | Type    | Description
 **`Source`**     | `string`  | (Required) A string describing the source where the caller came from, e.q. `Widget`, `Phone`
 `Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#create-a-waiter
   
@@ -123,7 +123,7 @@ Parameter  | Type    | Description
 | `false`  | in-valid call, transfer to waiting field |
 
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#list-waiters
   
@@ -145,7 +145,7 @@ Parameter  | Type    | Description
 **`lineId`**    | `long`  | (required) Line ID 
 **`phone`**    | `string`  | (required) phone number of caller 
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#update-a-waiter
  
@@ -171,7 +171,7 @@ Parameter  | Type    | Description
 `WaitTimeWhenUp` | `Nullable<int>` | time waited before being transferred to agent
 `AgentId` | `string` | agent caller was connected with
 
-**API Call**
+**API Request**
 
 > http://docs.virtualq.io/#update-a-waiter
  
