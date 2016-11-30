@@ -11,14 +11,14 @@ All method calls are asynchronous and return an object of type `Result` or `Resu
 
 Property  | Type    | Description
 ---------- | ------- | -----------
-| `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
+| `RequestWasSuccessful` | `bool`  | Overall result of the API call. True if the request was successful, otherwise false.  |
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 
 **Result\<T\>**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
-| `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
+| `RequestWasSuccessful` | `bool`  | Overall result of the API call. True if the request was successful, otherwise false.  |
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
