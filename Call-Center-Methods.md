@@ -1,25 +1,43 @@
 These methods are used by the call center to communicate with the virtualQ Service.
 
+### Method Results
+All method calls are asynchronous and return an object of type `Result` or `Result<T>`.
+
+**Result**
+
+Property  | Type    | Description
+---------- | ------- | -----------
+| `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
+| `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
+
+**Result\<T\>**
+
+Property  | Type    | Description
+---------- | ------- | -----------
+| `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
+| `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
+| `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
+
 ### Update line information
 
-Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per _Line Group_ basis. Therefore the Line Group ID is needed to call this method. All parameters are optional.
+Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per _Line Group_ basis. Therefore the Line Group ID is needed to call this method. All properties in `attributes` parameter are optional.
 
 **Method Call**
 
 ```cs
-    public async Task UpdateLineGroup(long lineGroupId, LineGroupAttributes parameters)
+    public async Task<Result> UpdateLineGroup(long lineGroupId, LineGroupAttributes attributes)
 ```
 
-**Parameters**
+**LineGroupAttributes**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
-| `ServiceAgentsCount` | `int?`  | Number of Agents currently active  |
-| `ServiceAverageTalkTime` | `int?` | Average Talk or Handling Time  |
-| `ServiceEwt` | `int?` | Estimated Waiting Time  |
-| `ServiceOpen` | `bool?` | Service currently open |
-| `ServiceWaitersCount` | `int?` | Number of callers in waiting field  |
-| `ServiceAgentList` | `IEnumerable<long>` | List of agent IDs for currently active agents |
+| `ServiceAgentsCount` | `Nullable<int>`  | Number of Agents currently active  |
+| `ServiceAverageTalkTime` | `Nullable<int>` | Average Talk or Handling Time  |
+| `ServiceEwt` | `Nullable<int>` | Estimated Waiting Time  |
+| `ServiceOpen` | `Nullable<bool>` | Service currently open |
+| `ServiceWaitersCount` | `Nullable<int>` | Number of callers in waiting field  |
+| `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs for currently active agents |
 
 **API Call**
 
@@ -33,7 +51,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 **Method Call**
 
 ```cs
-    public async Task<bool> IsVirtualQActive(long lineId)
+    public async Task<Result<bool>> IsVirtualQActive(long lineId)
 ```
 
 **Response**
@@ -55,20 +73,18 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 **Method Call**
 
 ```cs
-    public async Task LineUpCaller(long lineId, string phone, string channel, CallerAttributes parameters)
+    public async Task<Result> LineUpCaller(CallerAttributes attributes)
 ```
 
-**Parameters**
+**CallerAttributes**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
 **`LineId`**    | `int` | (Required) The ID of the line to join
 **`Phone`**     | `string`  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
 **`Channel`**   | `string`  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-`Source`     | `string`  | (Required) A string describing the source where the caller came from, e.q. `Widget`, `Phone``Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
-`Properties` | Hash    | used by the service only
-`Skills`     | Array   | used by the service only
-
+**`Source`**     | `string`  | (Required) A string describing the source where the caller came from, e.q. `Widget`, `Phone`
+`Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
 
 **API Call**
 
@@ -82,7 +98,7 @@ A caller who has been notified by SMS will call again and served with the highes
 **Method Call**
 
 ```cs
-    public async Task<bool> VerifyCaller(long lineId, string phone)
+    public async Task<Result<bool>> VerifyCaller(long lineId, string phone)
 ```
 
 **Parameters**
@@ -113,7 +129,7 @@ After verification virtualQ should be notified that the caller has called in. Th
 **Method Call**
 
 ```cs
-    public async Task NotifyCallerConnected(long lineId, string phone)
+    public async Task<Result> NotifyCallerConnected(long lineId, string phone)
 ```
 
 **Parameters**
@@ -132,21 +148,21 @@ Parameter  | Type    | Description
 ### Notify that a caller has been transferred
 Notify virtualQ that a caller has been transferred to an agent and is now speaking. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
 
-If `NotifyCallerConnected` has been called previously, the parameter `wait_time_when_up` will be calculated by virtualQ and does not need to be supplied.
+If `NotifyCallerConnected` has been called previously, the property `WaitTimeWhenUp` will be calculated by virtualQ and does not need to be supplied.
 
 **Method Call**
 
 ```cs
-    public async Task NotifyCallerTransferred(long lineId, string phone, CallerAttributes parameters)
+    public async Task<Result> NotifyCallerTransferred(CallerAttributes attributes)
 ```
 
-**Parameters**
+**CallerAttributes**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-**`lineId`**    | `long`  | (required) Line ID 
-**`phone`**    | `string`  | (required) phone number of caller 
-`WaitTimeWhenUp` | `int?` | time waited before being transferred to agent
+**`LineId`**    | `long`  | (required) Line ID 
+**`Phone`**    | `string`  | (required) phone number of caller 
+`WaitTimeWhenUp` | `Nullable<int>` | time waited before being transferred to agent
 `AgentId` | `string` | agent caller was connected with
 
 **API Call**
