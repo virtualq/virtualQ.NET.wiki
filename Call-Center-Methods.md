@@ -1,8 +1,12 @@
 These methods are used by the call center to communicate with the virtualQ Service.
 
+<br>
+
 ### Method Parameters
 
 All optional parameters can be set to `null` value.
+
+<br>
 
 ### Method Results
 All method calls are asynchronous and return an object of type `Result` or `Result<T>`.
@@ -22,7 +26,7 @@ Property  | Type    | Description
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
-<br>
+---
 <br>
 
 ### Update line information
@@ -50,7 +54,7 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-line-group
    
-<br>
+---
 <br>
 
 ### Check if virtualQ is active
@@ -73,7 +77,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 > http://docs.virtualq.io/#show-a-line
   
-<br>
+---
 <br>
 
 ### Line up a caller
@@ -99,7 +103,7 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#create-a-waiter
   
-<br>
+---
 <br>
 
 ### Verify a caller
@@ -131,7 +135,7 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#list-waiters
   
-<br>
+---
 <br>
 
 ### Notify that a caller has connected
@@ -154,7 +158,7 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-<br>
+---
 <br>
 
 ### Notify that a caller has been transferred
@@ -181,5 +185,5 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-<br>
+---
 <br>
