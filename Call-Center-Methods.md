@@ -23,9 +23,7 @@ Property  | Type    | Description
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
 <br>
-
-***
-
+---
 <br>
 
 ### Update line information
@@ -53,7 +51,9 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-line-group
    
-***
+<br>
+---
+<br>
 
 ### Check if virtualQ is active
 In order to offer virtualQ to callers in a service line, the call center should check if virtualQ is currently active for that line. virtualQ could be active or in-active for several reasons, for example the current expected waiting time, the number of agents present, or if the service is closed. The following method queries virtualQ about the state of the service.
@@ -75,7 +75,9 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 > http://docs.virtualq.io/#show-a-line
   
-***
+<br>
+---
+<br>
 
 ### Line up a caller
 When a caller decides to use virtualQ, the call center needs to "line up" the caller with virtualQ. For this purpose the _phone number_ and a _notification channel_ should be passed to virtualQ. Once lined up, the caller is registered with virtualQ and will be notified when up.
@@ -100,7 +102,9 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#create-a-waiter
   
-***
+<br>
+---
+<br>
 
 ### Verify a caller
 A caller who has been notified by SMS will call again and served with the highest priority. However, in order to prevent misuse, the call center should verify with virtualQ if the caller is currently up.
@@ -131,7 +135,9 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#list-waiters
   
-***
+<br>
+---
+<br>
 
 ### Notify that a caller has connected
 After verification virtualQ should be notified that the caller has called in. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
@@ -153,7 +159,9 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-***
+<br>
+---
+<br>
 
 ### Notify that a caller has been transferred
 Notify virtualQ that a caller has been transferred to an agent and is now speaking. This information will be displayed in interfaces to the caller (e.g. App, Web), and will be stored for reporting.
@@ -179,4 +187,6 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-***
+<br>
+---
+<br>
