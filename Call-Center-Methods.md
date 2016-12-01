@@ -22,7 +22,6 @@ Property  | Type    | Description
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
-<br>
 ---
 <br>
 
