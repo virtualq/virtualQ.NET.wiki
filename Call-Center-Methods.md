@@ -22,7 +22,7 @@ Property  | Type    | Description
 | `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
 
-<hr>
+---
 <br>
 
 ### Update line information
@@ -50,7 +50,6 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-line-group
    
-<br>
 ---
 <br>
 
@@ -74,7 +73,6 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 > http://docs.virtualq.io/#show-a-line
   
-<br>
 ---
 <br>
 
@@ -101,7 +99,6 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#create-a-waiter
   
-<br>
 ---
 <br>
 
@@ -134,7 +131,6 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#list-waiters
   
-<br>
 ---
 <br>
 
@@ -158,7 +154,6 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-<br>
 ---
 <br>
 
@@ -186,6 +181,5 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
-<br>
 ---
 <br>
