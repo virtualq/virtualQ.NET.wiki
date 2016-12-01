@@ -50,7 +50,7 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-line-group
    
----
+<br>
 <br>
 
 ### Check if virtualQ is active
@@ -73,7 +73,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 
 > http://docs.virtualq.io/#show-a-line
   
----
+<br>
 <br>
 
 ### Line up a caller
@@ -99,7 +99,7 @@ Property  | Type    | Description
 
 > http://docs.virtualq.io/#create-a-waiter
   
----
+<br>
 <br>
 
 ### Verify a caller
@@ -131,7 +131,7 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#list-waiters
   
----
+<br>
 <br>
 
 ### Notify that a caller has connected
@@ -154,7 +154,7 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
----
+<br>
 <br>
 
 ### Notify that a caller has been transferred
@@ -181,5 +181,5 @@ Parameter  | Type    | Description
 
 > http://docs.virtualq.io/#update-a-waiter
  
----
+<br>
 <br>
