@@ -34,6 +34,9 @@ Property  | Type    | Description
 | `Code` | `string`  | Code description.  |
 | `Title` | `string`  | Error title.  |
 | `Description` | `string`  | Error description.  |
+   
+---
+<br>
 
 ### Update line information
 
