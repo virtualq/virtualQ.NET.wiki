@@ -12,15 +12,24 @@ All method calls are asynchronous and return an object of type `Result` or `Resu
 Property  | Type    | Description
 ---------- | ------- | -----------
 | `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
-| `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
+| `Error` | `ErrorResult`  | Contains the error information when `RequestWasSuccessful` is false.   |
 
 **Result\<T\>**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
 | `RequestWasSuccessful` | `bool`  | Overal result of the API call. True if the request was successful, otherwise false.  |
-| `Error` | `string`  | Contains the error description when `RequestWasSuccessful` is false.   |
+| `Error` | `ErrorResult`  | Contains the error information when `RequestWasSuccessful` is false.   |
 | `Value` | `T`  | Value returned by the API call. If `RequestWasSuccessful` is false, `Value` should be ignored. The value's type is defined in each method's definition.  |
+
+**ErrorResult**
+
+Property  | Type    | Description
+---------- | ------- | -----------
+| `Status` | `int`  | Response error code.  |
+| `Code` | `string`  | Code description.  |
+| `Title` | `string`  | Error title.  |
+| `Description` | `string`  | Error description.  |
 
 ### Update line information
 
@@ -29,10 +38,10 @@ Information about the service lines should be send to virtualQ in regular interv
 **Method Call**
 
 ```cs
-    public async Task<Result> UpdateLineGroup(long lineGroupId, LineGroupAttributes attributes)
+    public async Task<Result> UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes)
 ```
 
-**LineGroupAttributes**
+**UpdateLineGroupParameters**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
@@ -40,7 +49,7 @@ Property  | Type    | Description
 | `ServiceAverageTalkTime` | `Nullable<int>` | Average Talk or Handling Time  |
 | `ServiceEwt` | `Nullable<int>` | Estimated Waiting Time  |
 | `ServiceOpen` | `Nullable<bool>` | Service currently open |
-| `ServiceWaitersCount` | `Nullable<int>` | Number of callers in waiting field  |
+| `ServiceCallersCount` | `Nullable<int>` | Number of callers in waiting field  |
 | `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs for currently active agents |
 
 **API Call**
@@ -77,10 +86,10 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 **Method Call**
 
 ```cs
-    public async Task<Result> LineUpCaller(CallerAttributes attributes)
+    public async Task<Result> LineUpCaller(LineUpCallerParameters attributes)
 ```
 
-**CallerAttributes**
+**LineUpCallerParameters**
 
 Property  | Type    | Description
 ---------- | ------- | -----------
@@ -102,15 +111,15 @@ A caller who has been notified by SMS will call again and served with the highes
 **Method Call**
 
 ```cs
-    public async Task<Result<bool>> VerifyCaller(long lineId, string phone)
+    public async Task<Result<bool>> VerifyCaller(CallerParameters attributes)
 ```
 
-**Parameters**
+**CallerParameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-`lineId`    | `long`  | Line ID 
-`phone`    | `string`  | phone number of caller 
+`LineId`    | `long`  | Line ID 
+`Phone`    | `string`  | phone number of caller 
 
 
 **Response**
@@ -133,15 +142,15 @@ After verification virtualQ should be notified that the caller has called in. Th
 **Method Call**
 
 ```cs
-    public async Task<Result> NotifyCallerConnected(long lineId, string phone)
+    public async Task<Result> NotifyCallerConnected(CallerParameters attributes)
 ```
 
-**Parameters**
+**CallerParameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
-**`lineId`**    | `long`  | (required) Line ID 
-**`phone`**    | `string`  | (required) phone number of caller 
+**`LineId`**    | `long`  | (required) Line ID 
+**`Phone`**    | `string`  | (required) phone number of caller 
 
 **API Call**
 
@@ -157,10 +166,10 @@ If `NotifyCallerConnected` has been called previously, the property `WaitTimeWhe
 **Method Call**
 
 ```cs
-    public async Task<Result> NotifyCallerTransferred(CallerAttributes attributes)
+    public async Task<Result> NotifyCallerTransferred(NotifyCallerTransferredParameters attributes)
 ```
 
-**CallerAttributes**
+**NotifyCallerTransferredParameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
