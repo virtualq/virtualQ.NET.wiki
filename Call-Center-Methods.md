@@ -52,12 +52,12 @@ Information about the service lines should be send to virtualQ in regular interv
 
 Property  | Type    | Description
 ---------- | ------- | -----------
-| `ServiceAgentsCount` | `Nullable<int>`  | Number of Agents currently active  |
-| `ServiceAverageTalkTime` | `Nullable<int>` | Average Talk or Handling Time  |
 | `ServiceEwt` | `Nullable<int>` | Estimated Waiting Time  |
-| `ServiceOpen` | `Nullable<bool>` | Service currently open |
 | `ServiceCallersCount` | `Nullable<int>` | Number of callers in waiting field  |
+| `ServiceAverageTalkTime` | `Nullable<int>` | Average Talk or Handling Time  |
+| `ServiceAgentsCount` | `Nullable<int>`  | Number of Agents currently active  |
 | `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs for currently active agents |
+| `ServiceOpen` | `Nullable<bool>` | Service currently open |
 
 **API Request**
 
