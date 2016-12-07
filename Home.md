@@ -1,6 +1,6 @@
 ## Usage
 
-Create a virtualQ client by instantiate a VirtualQ class as follows:
+Create a virtualQ client by instantiating a VirtualQ class as follows:
 
 ```cs
         var apiKey = "YOUR-API-KEY";
@@ -18,7 +18,8 @@ You can provide additional information to set up a proxy or time out configurati
             ApiBaseAddress = "https://api.example.com" // Overrides the default API base Url
             Timeout = TimeSpan.FromMilliseconds(1500), // Sets Timeout to 1.5 seconds
             ProxyConfiguration = new WebProxy()        // Sets proxy configuration using a WebProxy class
-        };        
+        };
+
         var apiKey = "YOUR-API-KEY";
         using (IVirtualQ client = new VirtualQ(apiKey, configuration))
         {
@@ -45,8 +46,11 @@ IVirtualQ is the interface of the VirtualQ class and defines several properties 
         ILineGroupsHandler LineGroups { get; }
         ICallerHandler Callers { get; }
 ```
+<br>
 
-All methods in the handler interfaces are asynchronous. Here are a couple of samples on how to use them.
+## Examples
+
+All methods in the handler interfaces are asynchronous. Here are some examples on how to use them.
 
 ### ILinesHandler
 
@@ -84,7 +88,7 @@ Returns true if a line that matches the `lineId` parameter is active, otherwise 
         Task<Result> UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes);
 ```
 
-Updates a Line Group that matches `lineGroupId` parameter with the information supplied in the `attributes` parameter. This method doesn't return an value from the API.
+Updates a Line Group that matches `lineGroupId` parameter with the information supplied in the `attributes` parameter. This method doesn't return a value from the API.
 
 ```cs
         long lineGroupIdToUpdate = 185;
