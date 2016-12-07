@@ -3,30 +3,30 @@
 Create a virtualQ client by instanciating a VirtualQ class as follows:
 
 ```cs
-        var apiKey = "XXXXXXXX"; // Assign your API Key
+        var apiKey = "YOUR-API-KEY";
         using (IVirtualQ client = new VirtualQ(apiKey))
         {
             // Rest of the code ...
         }
 ```
 
-Or you can provide additional information to set up proxy or time out configuration using the `VirtualQClientConfiguration` class as folows:
+You can provide additional information to set up a proxy or time out configuration using the `VirtualQClientConfiguration` class as folows:
 
 ```cs
         VirtualQClientConfiguration configuration = new VirtualQClientConfiguration
         {
-            ApiBaseAddress = "https://xxxxxxxxxxx.xxx" // Overrides the default API base Url
+            ApiBaseAddress = "https://api.example.com" // Overrides the default API base Url
             Timeout = TimeSpan.FromMilliseconds(1500), // Sets Timeout to 1.5 seconds
-            ProxyConfiguration = new WebProxy() // Sets proxy configuration using a WebProxy class
+            ProxyConfiguration = new WebProxy()        // Sets proxy configuration using a WebProxy class
         };        
-        var apiKey = "XXXXXXXX"; // Assign your API Key
+        var apiKey = "YOUR-API-KEY";
         using (IVirtualQ client = new VirtualQ(apiKey, configuration))
         {
             // Rest of the code ...
         }
 ```
 
-All properties in `VirtualQClientConfiguration` class are optional.
+> All properties in `VirtualQClientConfiguration` class are optional.
 
 For more information:
 [TimeSpan](https://msdn.microsoft.com/en-us/library/system.timespan(v=vs.110).aspx),
