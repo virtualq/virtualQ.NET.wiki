@@ -1,6 +1,6 @@
 ## Usage
 
-Create a virtualQ client by instanciating a VirtualQ class as follows:
+Create a virtualQ client by instantiate a VirtualQ class as follows:
 
 ```cs
         var apiKey = "YOUR-API-KEY";
@@ -38,7 +38,7 @@ VirtualQ class inherits from IDisposable. If the VirtualQ client is not instanti
         client.Dispose();
 ```
 
-IVirtualQ is the interface of the VirtualQ class and defines several properties that represents a handler that matches an end point in the API:
+IVirtualQ is the interface of the VirtualQ class and defines several properties that represent a handler that matches an end point in the API:
 
 ```cs
         ILinesHandler Lines { get; }
