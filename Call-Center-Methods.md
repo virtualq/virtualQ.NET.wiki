@@ -1,12 +1,8 @@
 These methods are used by the call center to communicate with the virtualQ Service.
 
-<br>
-
 ### Method Parameters
 
 All optional parameters can be set to `null` value.
-
-<br>
 
 ### Method Results
 All method calls are asynchronous and return an object of type `Result` or `Result<T>`.
