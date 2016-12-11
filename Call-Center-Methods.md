@@ -34,6 +34,8 @@ Property  | Type    | Description
 ---
 <br>
 
+## `VirtualQ.LineGroups`
+
 ### Update line information
 
 Information about the service lines should be send to virtualQ in regular intervals (for example 1 / minute). This information is used to calculate the waiting time for callers. Waiting times are calculated on a per *Line Group* basis. Therefore the *Line Group ID* is needed to call this method. All properties in the parameter `attributes` are optional.
@@ -62,6 +64,8 @@ Property  | Type    | Description
 ---
 <br>
 
+## `VirtualQ.Lines`
+
 ### Check if virtualQ is active
 In order to offer virtualQ to callers in a service line, the call center should check if virtualQ is currently active for that line. virtualQ could be active or in-active for several reasons, for example the current expected waiting time, the number of agents present, or if the service is closed. The following method queries virtualQ about the state of the service.
 
@@ -84,6 +88,8 @@ In order to offer virtualQ to callers in a service line, the call center should 
   
 ---
 <br>
+
+## `VirtualQ.Callers`
 
 ### Line up a caller
 When a caller decides to use virtualQ, the call center needs to "line up" the caller with virtualQ. For this purpose the _phone number_ and a _notification channel_ should be passed to virtualQ. Once lined up, the caller is registered with virtualQ and will be notified when up.

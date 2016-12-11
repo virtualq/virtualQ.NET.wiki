@@ -13,11 +13,13 @@ Create a virtualQ client by instantiating a VirtualQ class as follows:
 You can provide additional information to set up a proxy or time out configuration using the `VirtualQClientConfiguration` class as folows:
 
 ```cs
+        string proxyAddress = "XXXXXXXXX"; // Proxy's URL or IP Address
+        int proxyPort = 59784; // Proxy's port (optional)
         VirtualQClientConfiguration configuration = new VirtualQClientConfiguration
         {
             ApiBaseAddress = "https://api.example.com" // Overrides the default API base Url
             Timeout = TimeSpan.FromMilliseconds(1500), // Sets Timeout to 1.5 seconds
-            ProxyConfiguration = new WebProxy()        // Sets proxy configuration using a WebProxy class
+            ProxyConfiguration = new WebProxy(proxyAddress, proxyPort)        // Sets proxy configuration using a WebProxy class
         };
 
         var apiKey = "YOUR-API-KEY";
@@ -25,6 +27,20 @@ You can provide additional information to set up a proxy or time out configurati
         {
             // Rest of the code ...
         }
+```
+
+If credentials are needed for proxy configuration set them using the `WebProxy.Credentials` property as follows:
+
+```cs
+        string proxyAddress = "XXXXXXXXX"; // Proxy's URL or IP Address
+        WebProxy proxy = new WebProxy(proxyAddress);
+        string username = "YYYYYYYY";
+        string password = "ZZZZZZZZ";
+        proxy.Credentials = new NetworkCredential(username, password);
+        VirtualQClientConfiguration configuration = new VirtualQClientConfiguration
+        {
+            ProxyConfiguration = new WebProxy(proxyAddress, proxyPort)        // Sets proxy configuration using a WebProxy class
+        };
 ```
 
 > All properties in `VirtualQClientConfiguration` class are optional.
