@@ -43,7 +43,7 @@ Information about the service lines should be send to virtualQ in regular interv
 **Method Call**
 
 ```cs
-    public async Task<Result> UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes)
+    public async Task<Result> LineGroups.UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes)
 ```
 
 **UpdateLineGroupParameters**
@@ -72,7 +72,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 **Method Call**
 
 ```cs
-    public async Task<Result<bool>> IsVirtualQActive(long lineId)
+    public async Task<Result<bool>> Lines.IsVirtualQActive(long lineId)
 ```
 
 **Response**
@@ -97,7 +97,7 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 **Method Call**
 
 ```cs
-    public async Task<Result> LineUpCaller(LineUpCallerParameters attributes)
+    public async Task<Result> Callers.LineUpCaller(LineUpCallerParameters attributes)
 ```
 
 **LineUpCallerParameters**
@@ -123,7 +123,7 @@ A caller who has been notified by SMS will call again and served with the highes
 **Method Call**
 
 ```cs
-    public async Task<Result<bool>> VerifyCaller(CallerParameters attributes)
+    public async Task<Result<bool>> Callers.VerifyCaller(CallerParameters attributes)
 ```
 
 **CallerParameters**
@@ -155,7 +155,7 @@ After verification virtualQ should be notified that the caller has called in. Th
 **Method Call**
 
 ```cs
-    public async Task<Result> NotifyCallerConnected(CallerParameters attributes)
+    public async Task<Result> Callers.NotifyCallerConnected(CallerParameters attributes)
 ```
 
 **CallerParameters**
@@ -180,7 +180,7 @@ If `NotifyCallerConnected` has been called previously, the property `WaitTimeWhe
 **Method Call**
 
 ```cs
-    public async Task<Result> NotifyCallerTransferred(NotifyCallerTransferredParameters attributes)
+    public async Task<Result> Callers.NotifyCallerTransferred(NotifyCallerTransferredParameters attributes)
 ```
 
 **NotifyCallerTransferredParameters**
