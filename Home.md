@@ -54,14 +54,14 @@ If credentials are needed for proxy configuration set them using the `WebProxy.C
 ```cs
         string proxyAddress = "proxy.example.com";                  // Proxy URL or IP Address
         int proxyPort = 59784;                                      // Proxy port (optional)
-        proxy = new WebProxy(proxyAddress, proxyPort)               // Sets proxy configuration using a WebProxy         
+        WebProxy proxy = new WebProxy(proxyAddress, proxyPort);     // Sets proxy configuration using a WebProxy clas
         string username = "USERNAME";
         string password = "PASSWORD";
         proxy.Credentials = new NetworkCredential(username, password);
 
         VirtualQClientConfiguration configuration = new VirtualQClientConfiguration
         {
-            ProxyConfiguration = proxy                              // Sets proxy configuration using a WebProxy class
+            ProxyConfiguration = proxy                              // Sets proxy to virtualQ client's configuration
         };
 ```
 For more information:
