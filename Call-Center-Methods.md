@@ -43,7 +43,7 @@ Information about the service lines should be send to virtualQ in regular interv
 **Method Call**
 
 ```cs
-    public async Task<Result> LineGroups.UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes)
+    public async Task<Result> UpdateLineGroup(long lineGroupId, UpdateLineGroupParameters attributes)
 ```
 
 **UpdateLineGroupParameters**
@@ -72,7 +72,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 **Method Call**
 
 ```cs
-    public async Task<Result<bool>> Lines.IsVirtualQActive(long lineId)
+    public async Task<Result<bool>> IsVirtualQActive(long lineId)
 ```
 
 **Response**
@@ -97,7 +97,7 @@ When a caller decides to use virtualQ, the call center needs to "line up" the ca
 **Method Call**
 
 ```cs
-    public async Task<Result> Callers.LineUpCaller(LineUpCallerParameters attributes)
+    public async Task<Result> LineUpCaller(LineUpCallerParameters attributes)
 ```
 
 **LineUpCallerParameters**
@@ -123,7 +123,7 @@ A caller who has been notified by SMS will call again and served with the highes
 **Method Call**
 
 ```cs
-    public async Task<Result<bool>> Callers.VerifyCaller(CallerParameters attributes)
+    public async Task<Result<bool>> VerifyCaller(CallerParameters attributes)
 ```
 
 **CallerParameters**
@@ -155,7 +155,7 @@ After verification virtualQ should be notified that the caller has called in. Th
 **Method Call**
 
 ```cs
-    public async Task<Result<CallerResult>> Callers.NotifyCallerConnected(CallerParameters attributes)
+    public async Task<Result> NotifyCallerConnected(CallerParameters attributes)
 ```
 
 **CallerParameters**
@@ -164,29 +164,6 @@ Parameter  | Type    | Description
 ---------- | ------- | -----------
 **`LineId`**    | `long`  | (required) Line ID 
 **`Phone`**    | `string`  | (required) phone number of caller 
-
-**CallerResult**
-
-Parameter  | Type    | Description
----------- | ------- | -----------
-`Id`    | `long`  | Caller ID
-`ActionVcc`    | `string`  | Action Vcc
-`Channel`    | `string`  | A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-`ConnectedAt`    | `Nullable<DateTime>`  | Date when the waiter was connected
-`CreatedAt`    | `Nullable<DateTime>`  | Date when the waiter was lined up
-`EstimatedUpTimeAt`    | `Nullable<DateTime>`  | Date when the waiter called in
-`Ewt`    | `Nullable<int>`  | Estimated wait time
-`Message`    | `string`  | Message
-`NotifiedAt`    | `Nullable<DateTime>`  | Date when the waiter was notified
-`Phone`    | `string`  | The callers phone number including country code, e.q. `+40 171 1111 22 33`
-`Source`    | `string`  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
-`Token`    | `string`  | Token
-`UpdatedAt`    | `Nullable<DateTime>`  | Date when the call was updated
-`VirtualQCallerState`    | `string`  | The waiter's state
-`WaitTime`    | `Nullable<int>`  | Wait time
-`WaitingTimeInSeconds`    | `Nullable<int>`  | Wait time in seconds
-`LineId`    | `Nullable<long>`  | The ID of the joined line
-`LineName`    | `string`  | The name of the joined line
 
 **API Request**
 
@@ -203,7 +180,7 @@ If `NotifyCallerConnected` has been called previously, the property `WaitTimeWhe
 **Method Call**
 
 ```cs
-    public async Task<Result<CallerResult>> Callers.NotifyCallerTransferred(NotifyCallerTransferredParameters attributes)
+    public async Task<Result> NotifyCallerTransferred(NotifyCallerTransferredParameters attributes)
 ```
 
 **NotifyCallerTransferredParameters**
@@ -214,29 +191,6 @@ Parameter  | Type    | Description
 **`Phone`**    | `string`  | (required) phone number of caller 
 `WaitTimeWhenUp` | `Nullable<int>` | time waited before being transferred to agent
 `AgentId` | `string` | agent caller was connected with
-
-**CallerResult**
-
-Parameter  | Type    | Description
----------- | ------- | -----------
-`Id`    | `long`  | Caller ID
-`ActionVcc`    | `string`  | Action Vcc
-`Channel`    | `string`  | A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
-`ConnectedAt`    | `Nullable<DateTime>`  | Date when the waiter was connected
-`CreatedAt`    | `Nullable<DateTime>`  | Date when the waiter was lined up
-`EstimatedUpTimeAt`    | `Nullable<DateTime>`  | Date when the waiter called in
-`Ewt`    | `Nullable<int>`  | Estimated wait time
-`Message`    | `string`  | Message
-`NotifiedAt`    | `Nullable<DateTime>`  | Date when the waiter was notified
-`Phone`    | `string`  | The callers phone number including country code, e.q. `+40 171 1111 22 33`
-`Source`    | `string`  | A string describing the source where the caller came from, e.q. `Widget`, `Phone`
-`Token`    | `string`  | Token
-`UpdatedAt`    | `Nullable<DateTime>`  | Date when the call was updated
-`VirtualQCallerState`    | `string`  | The waiter's state
-`WaitTime`    | `Nullable<int>`  | Wait time
-`WaitingTimeInSeconds`    | `Nullable<int>`  | Wait time in seconds
-`LineId`    | `Nullable<long>`  | The ID of the joined line
-`LineName`    | `string`  | The name of the joined line
 
 **API Request**
 
