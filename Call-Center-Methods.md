@@ -131,7 +131,7 @@ A caller who has been notified by SMS will call again and served with the highes
 Parameter  | Type    | Description
 ---------- | ------- | -----------
 `LineId`    | `long`  | Line ID 
-`Phone`    | `string`  | phone number of caller 
+`Phone`    | `string`  | Phone number of caller 
 
 
 **Response**
@@ -163,7 +163,7 @@ After verification virtualQ should be notified that the caller has called in. Th
 Parameter  | Type    | Description
 ---------- | ------- | -----------
 **`LineId`**    | `long`  | (required) Line ID 
-**`Phone`**    | `string`  | (required) phone number of caller 
+**`Phone`**    | `string`  | (required) Phone number of caller 
 
 **API Request**
 
@@ -188,9 +188,35 @@ If `NotifyCallerConnected` has been called previously, the property `WaitTimeWhe
 Parameter  | Type    | Description
 ---------- | ------- | -----------
 **`LineId`**    | `long`  | (required) Line ID 
-**`Phone`**    | `string`  | (required) phone number of caller 
-`WaitTimeWhenUp` | `Nullable<int>` | time waited before being transferred to agent
-`AgentId` | `string` | agent caller was connected with
+**`Phone`**    | `string`  | (required) Phone number of caller 
+`WaitTimeWhenUp` | `Nullable<int>` | Time waited before being transferred to agent
+`AgentId` | `string` | Agent caller was connected with
+
+**API Request**
+
+> http://docs.virtualq.io/#update-a-waiter
+ 
+---
+<br>
+
+### Update Caller Information
+This method can be used to notify virtualQ about additional information about the caller. For example you can transmit the waiting time the caller has waited before being connected, or the agent id the callers has been transferred to.
+
+**Method Call**
+
+```cs
+    public async Task<Result> UpdateCallerInformation(UpdateCallerInformationParameters attributes)
+```
+
+**NotifyCallerTransferredParameters**
+
+Parameter  | Type    | Description
+---------- | ------- | -----------
+**`LineId`**    | `long`  | (required) Line ID 
+**`Phone`**    | `string`  | (required) Phone number of caller 
+`WaitTimeWhenUp` | `Nullable<int>` | Time waited before being transferred to agent
+`TalkTime` | `Nullable<int>` | Time spent talking with agent
+`AgentId` | `string` | Agent caller was connected with
 
 **API Request**
 
