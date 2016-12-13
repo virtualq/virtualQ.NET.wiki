@@ -34,7 +34,7 @@ Property  | Type    | Description
 ---
 <br>
 
-## `VirtualQ.LineGroups`
+### `VirtualQ.LineGroups`
 
 ### Update line information
 
@@ -64,7 +64,7 @@ Property  | Type    | Description
 ---
 <br>
 
-## `VirtualQ.Lines`
+### `VirtualQ.Lines`
 
 ### Check if virtualQ is active
 In order to offer virtualQ to callers in a service line, the call center should check if virtualQ is currently active for that line. virtualQ could be active or in-active for several reasons, for example the current expected waiting time, the number of agents present, or if the service is closed. The following method queries virtualQ about the state of the service.
@@ -89,7 +89,7 @@ In order to offer virtualQ to callers in a service line, the call center should 
 ---
 <br>
 
-## `VirtualQ.Callers`
+### `VirtualQ.Callers`
 
 ### Line up a caller
 When a caller decides to use virtualQ, the call center needs to "line up" the caller with virtualQ. For this purpose the _phone number_ and a _notification channel_ should be passed to virtualQ. Once lined up, the caller is registered with virtualQ and will be notified when up.
