@@ -208,7 +208,7 @@ This method can be used to notify virtualQ about additional information about th
     public async Task<Result> UpdateCallerInformation(UpdateCallerInformationParameters attributes)
 ```
 
-**NotifyCallerTransferredParameters**
+**UpdateCallerInformationParameters**
 
 Parameter  | Type    | Description
 ---------- | ------- | -----------
