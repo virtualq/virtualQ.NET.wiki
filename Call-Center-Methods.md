@@ -53,8 +53,8 @@ Property  | Type    | Description
 | `ServiceEwt` | `Nullable<int>` | Estimated Waiting Time  |
 | `ServiceCallersCount` | `Nullable<int>` | Number of callers in waiting field  |
 | `ServiceAverageTalkTime` | `Nullable<int>` | Average Talk or Handling Time  |
-| `ServiceAgentsCount` | `Nullable<int>`  | Number of Agents currently active  |
-| `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs for currently active agents |
+| `ServiceAgentsCount` | `Nullable<int>`  | Number of Agents that could answer the call  |
+| `ServiceAgentList` | `IEnumerable<string>` | List of agent IDs that could answer the call |
 | `ServiceOpen` | `Nullable<bool>` | Service currently open |
 
 **API Request**
