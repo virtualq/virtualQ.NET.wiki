@@ -21,5 +21,5 @@ nuget pack VirtualQNet.csproj -Prop Configuration=Release
 
 Then upload the package [here](https://www.nuget.org/packages/manage/upload).
 
-
+<br>
 
