@@ -108,7 +108,9 @@ Property  | Type    | Description
 **`Phone`**     | `string`  | (Required) The callers phone number including country code, e.q. `+40 171 1111 22 33`
 **`Channel`**   | `string`  | (Required) A string describing if the waiter expects a `CallBack` or if he will receive a SMS and will `CallIn` again
 **`Source`**     | `string`  | (Required) A string describing the source where the caller came from, e.q. `Widget`, `Phone`
-`Lang`      | `string`  | A two letter language code, used when sending SMS to the waiter, e.q. `de`, `en`
+`Lang`      | `string`  | A two letter language code, used when sending SMS to the caller, e.q. `de`, `en`
+| `Skills` | `IEnumerable<string>` | Array of Skills for caller
+| `Properties` | `IEnumerable<string>` | Hash of additional properties for caller
 
 **API Request**
 
