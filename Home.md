@@ -17,7 +17,6 @@ In the project folder, edit the file `VirtualQNet.nuspec` and run the following 
 
 [zak hint:]   
 - Locally VirtualQNet.csproj and VirtualQNet.sln are not in same folder so you will have to add complete path of VirtualQNet.csproj like "C:\Users\Zeeshan\Documents\GitHub\virtualQ.NET\VirtualQNet\VirtualQNet.csproj"  
-- Also sometime while running following command Package Manager (PM) is unable to find packages. so paste all packages in the folder where VirtualQNet.csproj exists. git won;t pick package paste on this path as i have already added this path for packages in .ignore file. Also you can try changing "..\..\" path of .csproj file so it can pick up proper packages
 
 ```
 nuget pack VirtualQNet.csproj -Prop Configuration=Release
