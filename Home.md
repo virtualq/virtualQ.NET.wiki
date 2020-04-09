@@ -25,5 +25,8 @@ nuget pack VirtualQNet.csproj -Prop Configuration=Release
 
 Then upload the package [here](https://www.nuget.org/packages/manage/upload).
 
-<br>
+<br>  
+  
+  
+You can find nuget packge here: https://www.nuget.org/packages/virtualQ.API.virtualQNetClient/
 
